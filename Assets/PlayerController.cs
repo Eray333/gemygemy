@@ -46,7 +46,7 @@ public class PlayerController : MonoBehaviour
         _rb.MovePosition(newPosition);
     }
 
-    // INPUT OKUMA
+    
     private void ReadInput()
     {
         float h = Input.GetAxisRaw("Horizontal");
@@ -56,23 +56,23 @@ public class PlayerController : MonoBehaviour
 
         if (_inputDirection.sqrMagnitude > 1f)
         {
-            _inputDirection = _inputDirection.normalized; // Math kullanýmý
+            _inputDirection = _inputDirection.normalized; 
         }
     }
 
-    // PARAMETRELÝ METHOD
+    
     public void EnableControl(bool value)
     {
         _canMove = value;
     }
 
-    // OVERLOADED METHOD #1
+    
     public void TakeDamage(int amount)
     {
         TakeDamage(amount, "Unknown");
     }
 
-    // OVERLOADED METHOD #2
+    
     public void TakeDamage(int amount, string source)
     {
         if (!GameManager.Instance.IsGameRunning()) return;
@@ -96,7 +96,7 @@ public class PlayerController : MonoBehaviour
         Debug.Log("Player healed. Current health: " + _currentHealth);
     }
 
-    // RETURN VALUE
+    
     public int GetCurrentHealth()
     {
         return _currentHealth;
@@ -123,7 +123,7 @@ public class PlayerController : MonoBehaviour
         _canMove = false;
     }
 
-    // TRIGGER ile Item toplama
+    
     private void OnTriggerEnter2D(Collider2D other)
     {
         Item item = other.GetComponent<Item>();
@@ -133,6 +133,6 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // Ýstersek ileride baþka trigger türleri de eklenebilir
+        
     }
 }

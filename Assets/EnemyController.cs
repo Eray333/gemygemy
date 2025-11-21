@@ -16,7 +16,7 @@ public class EnemyController : MonoBehaviour
     private float _currentSpeed;
     private Vector2 _startingPosition;
 
-    // Property (sadece getter)
+    
     public float MoveSpeed => _currentSpeed;
 
     private void Start()
@@ -35,7 +35,7 @@ public class EnemyController : MonoBehaviour
             GameManager.Instance.RegisterEnemy(this);
         }
 
-        // Overload kullanýlan method
+        
         InitEnemy(enemyName);
     }
 
@@ -82,7 +82,7 @@ public class EnemyController : MonoBehaviour
         IsFrozen = false;
     }
 
-    // OVERLOADED #1
+    
     public void InitEnemy(string newName)
     {
         enemyName = newName;
@@ -90,7 +90,7 @@ public class EnemyController : MonoBehaviour
         _currentSpeed = baseMoveSpeed * difficulty;
     }
 
-    // OVERLOADED #2
+   
     public void InitEnemy(string newName, float extraSpeedMultiplier)
     {
         enemyName = newName;
@@ -98,14 +98,14 @@ public class EnemyController : MonoBehaviour
         _currentSpeed = baseMoveSpeed * difficulty * Mathf.Max(1f, extraSpeedMultiplier);
     }
 
-    // RETURN VALUE
+    
     public float GetDistanceToPlayer()
     {
         if (_target == null) return Mathf.Infinity;
         return Vector2.Distance(transform.position, _target.position);
     }
 
-    // Enemy ? Player Damage
+    
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!GameManager.Instance.IsGameRunning()) return;

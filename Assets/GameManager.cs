@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance;   // ← ÖNEMLİ: Singleton
+    public static GameManager Instance;   
 
     [Header("Game Settings")]
     public int targetScore = 5;

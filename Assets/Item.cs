@@ -25,7 +25,7 @@ public class Item : MonoBehaviour
         transform.Rotate(0f, 0f, rotationSpeed * Time.deltaTime);
     }
 
-    // PARAMETRELÝ METHOD (Player ile etkileþim)
+    
     public void Collect(PlayerController player)
     {
         if (_isCollected) return;
@@ -48,7 +48,7 @@ public class Item : MonoBehaviour
         Destroy(gameObject);
     }
 
-    // RETURN VALUE
+  
     public int GetScoreValue()
     {
         return _actualScoreValue;
@@ -59,7 +59,7 @@ public class Item : MonoBehaviour
         _actualScoreValue = Mathf.Max(0, value);
     }
 
-    // OVERLOADED METHOD
+    
     public void SetScoreValue(int value, bool isBonus)
     {
         _actualScoreValue = Mathf.Max(0, value);
